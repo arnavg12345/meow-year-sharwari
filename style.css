@@ -1,0 +1,269 @@
+:root {
+  --bg: #ffe3ef;
+  --bg2: #e6dcff;
+  --ink: #4a2457;
+  --card: #ffffffcc;
+  --pink: #ff6fa5;
+  --dot: #ff9cc455;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2b1438;
+    --bg2: #171239;
+    --ink: #ffe9f4;
+    --card: #43245acc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2b1438;
+  --bg2: #171239;
+  --ink: #ffe9f4;
+  --card: #43245acc;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background:
+    radial-gradient(var(--dot) 3px, #0000 4px) 0 0/34px 34px,
+    linear-gradient(160deg, var(--bg), var(--bg2)) fixed;
+  color: var(--ink);
+  font:
+    500 18px/1.45 "Baloo 2",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+main {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  position: relative;
+  z-index: 1;
+}
+section {
+  width: min(100%, 430px);
+  background: var(--card);
+  border: 3px dashed var(--pink);
+  border-radius: 36px;
+  padding: 22px 18px;
+  animation: pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.7) rotate(-4deg);
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+@keyframes wag {
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes blink {
+  92% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes rise {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+  }
+}
+.cat {
+  width: 160px;
+  animation: bob 2s ease-in-out infinite;
+  cursor: pointer;
+  overflow: visible;
+}
+.tail {
+  transform-origin: 128px 128px;
+  animation: wag 1s ease-in-out infinite;
+}
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3s infinite;
+}
+.fl {
+  position: fixed;
+  bottom: -50px;
+  animation: rise linear forwards;
+  pointer-events: none;
+}
+h1 {
+  font-size: clamp(32px, 9vw, 46px);
+  line-height: 1.1;
+  margin: 8px 0;
+  font-weight: 800;
+  color: var(--pink);
+}
+h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 10px 0;
+}
+button {
+  font:
+    800 17px "Baloo 2",
+    system-ui,
+    sans-serif;
+  border: 2px solid #4a2457;
+  border-radius: 99px;
+  padding: 11px 22px;
+  margin: 7px;
+  background: #ff9cc4;
+  color: #4a2457;
+  box-shadow: 0 5px 0 #4a2457;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+button:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+button:active {
+  transform: translateY(4px);
+}
+button:focus-visible {
+  outline: 3px solid #3bbf9a;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.g button {
+  margin: 5px;
+  border-radius: 22px;
+  background: #fff1a8;
+}
+.g button:nth-child(2) {
+  background: #b9f3df;
+}
+.g button:nth-child(3) {
+  background: #d9c8ff;
+}
+.g button:nth-child(4) {
+  background: #ffc9de;
+}
+.say {
+  min-height: 52px;
+  font:
+    700 23px/1.2 Gaegu,
+    cursive;
+}
+.env {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  margin: 150px auto 20px;
+  cursor: pointer;
+  perspective: 800px;
+}
+.env div {
+  position: absolute;
+  inset: 0;
+}
+.back {
+  background: #e85d93;
+  border-radius: 12px;
+}
+.paper {
+  inset: 12px 14px !important;
+  background: #fffdf6;
+  border-radius: 6px;
+  z-index: 1;
+  transition: transform 0.9s 0.7s;
+  color: #4a2457;
+  font:
+    700 26px Gaegu,
+    cursive;
+  padding-top: 20px;
+}
+.front {
+  background: #ff8fbb;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+  border-radius: 12px;
+}
+.flap {
+  background: #ff77ab;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  z-index: 3;
+  transform-origin: top;
+  transition:
+    transform 0.7s,
+    z-index 0s 0.35s;
+}
+.seal {
+  inset: 75px 0 auto 0 !important;
+  z-index: 4;
+  font-size: 44px;
+  transition: opacity 0.3s;
+}
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.open .seal {
+  opacity: 0;
+}
+.open .paper {
+  transform: translateY(-135px);
+}
+.letter {
+  background: repeating-linear-gradient(#fffdf6 0 31px, #ffc4da 31px 32px);
+  color: #4a2457;
+  border: 2px solid #4a2457;
+  border-radius: 10px;
+  padding: 32px 20px;
+  text-align: left;
+  font:
+    700 22px/32px Gaegu,
+    cursive;
+  white-space: pre-line;
+  min-height: 360px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* extra surprises */
+section { box-shadow: 0 14px 40px #ff6fa555; }
+section::before { content: "ฅ^•ﻌ•^ฅ"; display: block; font-size: 20px; color: var(--pink); }
+body::after { content: "🐱  ☆  🎀  ᓚᘏᗢ  ♡  🐾"; position: fixed; left: 0; right: 0; bottom: 6px; opacity: .6; pointer-events: none; white-space: pre; }
+.bar { height: 16px; border: 2px solid var(--ink); border-radius: 20px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--pink); transition: width .3s; }
+.field { position: relative; height: 230px; overflow: hidden; border-radius: 22px; background: #ffffff55; }
+.treat { position: absolute; top: -60px; margin: 0; padding: 6px 12px; font-size: 28px; animation: drop 2.6s linear forwards; }
+@keyframes drop { to { top: 240px; } }
+.jar { font-size: 120px; cursor: pointer; animation: bob 2s infinite; }
+.slip { background: #fff7b8; color: #4a2457; border-radius: 12px; padding: 8px; animation: pop .4s; }
+input { width: 100%; padding: 14px; border-radius: 30px; border: 2px solid var(--pink); font: inherit; text-align: center; }
+.lantern { font-size: 24px; animation: fly 2.5s ease-in forwards; }
+@keyframes fly { to { transform: translateY(-220px) scale(.6); opacity: 0; } }
+.count { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .treat { animation: drop 2.6s linear forwards !important; } }
