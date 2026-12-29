@@ -5,7 +5,7 @@ Jokes aside, you’re one of the best parts of my life. 💖 Ordinary days feel 
 
 Maybe I’m a tiny bit more fond of you than I let on. 🌷🙈
 
-I will never forget this year 🗓️ it was on of the most special year of my life 🌟, you made this year very special for me. 🫶
+I will never forget this year 🗓️ it was one of the most special year of my life 🌟, you made this year very special for me. 🫶
 
 I know i was not perfect this year 🥺, I did many mistakes and hurted you a lot 💔 but you still chose me and stayed with me. 🤗
 
